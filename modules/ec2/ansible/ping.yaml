@@ -1,0 +1,15 @@
+---
+- name: Verify SSH Connectivity
+  hosts: all
+  become: true # Run as sudo
+  tasks:
+    - name: Test Connection
+      ansible.builtin.ping:
+
+    - name: Check Uptime
+      ansible.builtin.command: uptime
+      register: server_uptime
+
+    - name: Print Uptime
+      ansible.builtin.debug:
+        msg: "Server {{ inventory_hostname }} has been up for {{ server_uptime.stdout }}"
